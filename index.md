@@ -222,23 +222,110 @@ changes made in response to their suggestions.
 
 ### Local Installation
 
-Setup instructions will be added after the application
-repository is initialized and the team verifies the process.
+Use Node.js 24 LTS, npm, Git, and a PostgreSQL database. The application uses
+Next.js 16, React 19, Prisma 7, and NextAuth. You can use a local PostgreSQL
+server; pgAdmin is an optional database client. The deployed application uses
+PostgreSQL hosted on Neon.
 
-The completed guide will explain:
-1. Required software and versions.
-2. How to clone the application repository.
-3. How to install dependencies.
-4. How to configure local environment variables.
-5. How to create and initialize the database.
-6. How to run the application locally.
-7. How to run the project's checks.
+1. Clone the **application** repository and install its locked dependencies:
+
+   ```sh
+   git clone https://github.com/bowz-bops/bowz-bops.git
+   cd bowz-bops
+   npm ci
+   ```
+
+2. Create an empty local development database, or obtain access to the team's
+   designated Neon development/preview branch. In Neon, open the project,
+   select the intended branch, and use **Connect** to obtain its connection
+   string. Keep the SSL parameters supplied by Neon. Avoid using production for
+   development or test runs.
+
+3. Create `.env` in the application root. Replace every placeholder below:
+
+   ```dotenv
+   DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE"
+   AUTH_SECRET="REPLACE_WITH_A_LONG_RANDOM_SECRET"
+   AUTH_URL="http://localhost:3000"
+   SEED_ADMIN_PASSWORD="CHOOSE_A_PRIVATE_LOCAL_TEST_PASSWORD"
+   SEED_USER_PASSWORD="CHOOSE_A_PRIVATE_LOCAL_TEST_PASSWORD"
+   ```
+
+   Generate a random authentication secret with
+   `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+   `DATABASE_URL` tells Prisma where to connect. `AUTH_SECRET` protects sign-in
+   sessions. The seed variables supply initial account passwords without putting
+   passwords in source code. These variables serve different purposes; changing
+   them does not repair TypeScript or ESLint errors. `.env` is ignored by Git.
+
+4. Generate the client and apply the existing migrations:
+
+   ```sh
+   npx prisma generate
+   npx prisma migrate deploy
+   npm run seed
+   npm run dev
+   ```
+
+   Open [localhost:3000](http://localhost:3000). The current seed account emails
+   are listed in `config/settings.development.json`; use the private seed password
+   you supplied. Seeding does not replace existing account passwords. At this
+   stage the seed script creates template accounts and template records; playlist
+   fixtures and seed profiles are tracked separately in
+   [application issue #25](https://github.com/bowz-bops/bowz-bops/issues/25).
+   Loading the schema does not automatically connect every page to the database.
+
+Use `prisma migrate dev` only when intentionally developing a new schema
+migration on a development database. Do not reset or reseed production while
+following these setup instructions.
+
+### Checks and Browser Tests
+
+```sh
+npm run lint
+npm run build
+npx playwright install
+npm run playwright
+```
+
+Playwright starts the production server itself, so build first. Its specs are in
+`tests/`; each page owner maintains the tests for their page. The existing suite
+uses seeded template accounts. GitHub Actions provisions a disposable PostgreSQL
+service, applies migrations, seeds test accounts, then runs lint, build and the
+browser tests.
+
+For local browser testing, use a **separate disposable local database** and set
+`DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL`, and the seed password variables in the
+terminal running the commands. Set the URL to `http://localhost:3000` and use a
+database name such as `bowz_bops_test`. Apply migrations and seed that test
+database before starting. Do not run browser fixtures against shared Neon data.
+
+The M2 My Playlists/Profile tests proposed in
+[PR #51](https://github.com/bowz-bops/bowz-bops/pull/51) create isolated accounts
+and clean up their own records. That PR also documents the save/unsave endpoint
+for the other page owners. Its local lint, production build, migrations, and
+seven Chromium scenarios passed; the PR is separate from the deployed M1 guide
+and screenshots above. Final M2 screenshots will follow the integrated release.
 
 ### Deployment Instructions
 
-Verified Vercel deployment instructions will be added here,
-including required environment variable names and database
-setup. Secret values will not be published.
+The application project is connected to its GitHub repository on Vercel. Keep
+`main` as the production branch and develop changes through issue branches and
+pull requests. Check the PR's build/test results and deployment logs before
+merging; a Vercel permission error is different from an application build error.
+
+In the Vercel **project's** environment settings, verify `DATABASE_URL` points to
+the intended Neon branch for each deployment environment. Preview/development
+should use the team's designated nonproduction branch. Configure the
+application authentication secret there as well. A local `AUTH_URL` value must
+not be copied into a hosted deployment. Seed passwords are needed only in the
+environment that explicitly runs the seed command; do not seed on every build.
+
+A database connected through `DATABASE_URL` can work even when Vercel's Storage
+list is empty. Neon manages the PostgreSQL database, and Vercel runs the app.
+Teammates need Neon access or the appropriate connection details to inspect the
+database; Vercel membership alone does not provide Neon access. Keep connection
+strings and passwords out of issues, screenshots, and this public guide.
 
 ## Development History
 
