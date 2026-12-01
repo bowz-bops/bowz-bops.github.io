@@ -51,7 +51,8 @@ audio. Spotify previews depend on Spotify availability and browser settings.
 ### Landing Page
 
 The landing page introduces the campus music directory. Use **Sign In** or
-**Create Account**, or browse Discover and Leaderboard through the shared navbar.
+**Create Account**, or browse Discover and Leaderboard through the shared navbar. On phones, the
+buttons stack vertically; tap the menu icon to expand the readable navigation.
 
 [Open the landing page](https://bowz-bops.vercel.app/)
 
@@ -130,8 +131,11 @@ Saved Playlists appears beneath the owned collection. Saves made on Discover,
 Details, or Leaderboard appear here after navigation/refresh. Remove offers
 **Undo**. Saves remain account-specific across refresh and sign-in. **Edit Profile**
 persists display name, unique username, and optional bio; older accounts missing
-a profile can finish setup there. Existing profile imagery displays when present;
-image uploads are not included. Share copies or opens a sharing destination and
+a profile can finish setup there. Use the **Profile picture** picker in Edit Profile to choose a JPEG, PNG, or WebP
+(up to 10 MB and 16 megapixels). A square preview appears before saving;
+**Save Changes** persists the picture on My Playlists and your public creator
+profile. **Remove picture** followed by Save Changes restores initials. Pictures
+are public. Banner-image uploads are not included. Share copies or opens a sharing destination and
 does not automatically publish to social services.
 
 [Open My Playlists](https://bowz-bops.vercel.app/my-playlists)
