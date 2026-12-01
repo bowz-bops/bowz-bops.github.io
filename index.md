@@ -11,8 +11,8 @@ songs, and discover playlists for studying, working out,
 partying, or going to the beach.
 
 Users can organize songs into playlists and provide information
-such as the song title, artist, year, genre, and an optional
-Spotify or YouTube link. They can browse other users' playlists
+such as the song title, artist, optional year/genre/duration, and a required
+Spotify track link. They can browse other users' playlists
 and like their favorites.
 
 Bowz Bops focuses on music shared by the campus community.
@@ -38,155 +38,115 @@ accessible with read-only access.
 
 [Visit the live Bowz Bops application](https://bowz-bops.vercel.app/).
 
-The application is hosted on Vercel. The live app includes the M1 My Playlists and Leaderboard mockups.
+The application is hosted on Vercel. The live app includes the integrated M2 application: account creation, database-backed playlists, profile editing, saves, likes, and category rankings.
 
 ## User Guide
 
-These screenshots were captured from the deployed application on November 19, 2026.
-The M1 pages demonstrate the navigation, layout, and intended interactions.
-Playlist likes, saves, profile edits, and form changes are demonstrations and do
-not persist to the database or synchronize between pages. Refreshing resets them.
-Playback controls are visual demonstrations, not an audio streaming service.
+These screenshots show the integrated M2 release on December 1, 2026, using
+seeded demonstration accounts in a disposable local database. The deployed app
+uses the same release with its own account data. Playlists, likes, saves, and text
+profile edits persist in PostgreSQL. Bowz Bops shares music links; it does not host
+audio. Spotify previews depend on Spotify availability and browser settings.
 
 ### Landing Page
 
-The landing page introduces Bowz Bops with a tropical, vinyl-inspired background
-and buttons for **Sign In** and **Create Account**. The shared navbar links to
-Discover, Create Playlist, Leaderboard, and My Playlists.
+The landing page introduces the campus music directory. Use **Sign In** or
+**Create Account**, or browse Discover and Leaderboard through the shared navbar.
 
 [Open the landing page](https://bowz-bops.vercel.app/)
 
-![Deployed Bowz Bops landing page with tropical background and shared navigation](images/screenshots/m1/landing-page.jpg)
-
-*Landing page by Kenneth Hironaka.*
+![M2 landing page](images/screenshots/m2/landing-page.webp)
 
 ### Sign In Page
 
-Enter an email and password to use the existing account authentication flow.
-The page includes a link to Create Account and uses the landing page's background
-and shared navigation. Live seed passwords are shared privately, not in this guide.
+Sign in with your email and password. Successful sign-in opens My Playlists;
+incorrect credentials show feedback. Seed passwords are shared privately.
 
 [Open Sign In](https://bowz-bops.vercel.app/auth/signin)
 
-![Sign In page with email and password fields](images/screenshots/m1/sign-in.jpg)
+![M2 sign-in form](images/screenshots/m2/sign-in.webp)
 
 ### Create Account Page
 
-The current registration form has **Email**, **Password**, and **Confirm Password**
-fields, along with **Create Account**, **Reset**, and a link back to Sign In.
-Username and display-name fields from the original paper sketch are not part of
-this version. This screen documents the current account form, not completed
-playlist or profile database integration.
+Registration requires email, password and confirmation, display name, and a unique
+username. The account and linked profile are created together. Bio is optional
+and can be added later through Edit Profile. Registration opens My Playlists.
 
 [Open Create Account](https://bowz-bops.vercel.app/auth/signup)
 
-![Create Account page showing the current registration fields](images/screenshots/m1/create-account.jpg)
-
-*Account page styling by Kenneth Hironaka.*
+![M2 registration form](images/screenshots/m2/create-account.webp)
 
 ### Discover Playlists
 
-Browse fictional campus playlists grouped into **Studying**, **Beach**,
-**Workout**, **Chill**, and **Party**. Category shortcuts jump to each section;
-search narrows the sample collection, and expandable sections reveal additional
-playlists. Cards include creator links, a playlist preview, and temporary Like,
-Save, and Share controls. The separate Playlist Details page provides a longer
-track-list view.
+Browse public playlists in Studying, Commuting, Beach, Workout, Chill, Party, and
+Throwbacks. Search by playlist, creator, or keywords; expand category sections to
+see more. Creator names open public profiles. Signed-in users can like, save,
+and share playlists. Private playlists are excluded.
 
-The team's planned category set also includes **Commuting** and **Throwbacks**;
-those two categories are not yet shown in this Discover mockup. The create/edit
-forms also still contain some earlier category labels, to be aligned in M2.
+[Open Discover](https://bowz-bops.vercel.app/discover)
 
-[Open Discover Playlists](https://bowz-bops.vercel.app/discover)
-
-![Discover Playlists mockup showing the campus directory and category shortcuts](images/screenshots/m1/discover.jpg)
-
-*Discover mockup by Timothy Lovejoy.*
+![M2 public playlist discovery](images/screenshots/m2/discover.webp)
 
 ### Playlist Details
 
-The detail view shows a sample playlist's cover, title, creator, category,
-description, likes, track count, and total duration. The track table includes
-song titles, artists, years, durations, and example external listening links.
-Search, sorting, playlist selection, and temporary like/save/share controls
-demonstrate the intended experience. Play/pause controls do not stream audio,
-and some external links are examples rather than song-specific destinations.
-**Add Song** currently opens a notice for future database integration.
+Open a playlist to see its creator, category, ordered songs, available duration,
+and Spotify track links. Search and sort the track list, select a Spotify preview,
+and use persistent like/save controls when signed in. Missing or inaccessible
+playlists show an unavailable message. Comments and song suggestions are M3 work.
 
 [Open Playlist Details](https://bowz-bops.vercel.app/playlist-details)
 
-![Playlist Details mockup showing a sample playlist overview and track-list controls](images/screenshots/m1/playlist-details.jpg)
-
-*Playlist Details mockup by Timothy Lovejoy.*
+![M2 playlist details and tracks](images/screenshots/m2/playlist-details.webp)
 
 ### Create Playlist
 
-The creation form has playlist name, category, visibility, and song fields for
-title, artist, year, genre, and an optional link. The plus button adds a song to
-the working list and the trash button removes it. **Save** and **Finish** display
-local feedback; they do not create a database record. One sample track is present
-initially. Both the navbar's **Create Playlist** link and the button inside
-My Playlists open this page.
+Signed-in students enter a name, category, visibility, and at least one song.
+Each song requires a title, artist, and valid Spotify track link; year, genre,
+and duration in seconds are optional. Add or remove songs, reorder with drag-and-drop
+or Move up/Move down, and use **Finish** to save and open the playlist in My Playlists.
+**Reset** discards unsaved changes. YouTube links are not accepted.
 
 [Open Create Playlist](https://bowz-bops.vercel.app/create-playlist)
 
-![Create Playlist mockup with playlist information and song-entry controls](images/screenshots/m1/create-playlist.jpg)
+![M2 playlist creation form](images/screenshots/m2/create-playlist.webp)
 
 ### Edit Playlist
 
-The edit form starts with the sample **John's Bops** playlist. Users can change
-its name, category, visibility, and working track list, then try **Save** or
-**Reset**. The **Edit** buttons on My Playlists now open this page, but they do not
-yet load the selected card's data. Loading the selected playlist, enforcing
-ownership, and saving changes to PostgreSQL are M2 work.
+Use **Edit** on an owned playlist card in My Playlists. The form loads that
+playlist's actual ID and stored songs. Change fields or track order and choose
+**Finish** to persist changes; **Reset** restores the loaded version. The server
+checks ownership, so another student's playlist cannot be edited.
 
-[Open Edit Playlist](https://bowz-bops.vercel.app/edit-playlist)
-
-![Edit Playlist mockup showing the sample playlist and Reset control](images/screenshots/m1/edit-playlist.jpg)
-
-*Create and Edit webpage mockups by Mona Mutzenberg, based on the team's paper designs.*
+![M2 editing a selected owned playlist](images/screenshots/m2/edit-playlist.webp)
 
 ### My Profile and Playlists
 
-The sample profile appears above a searchable, sortable collection of owned
-playlists. **Saved Playlists** is underneath the owned collection. Cards show
-illustrated cover art, category, song count, and likes. **View** opens a sample
-track dialog; **Edit** opens the separate edit-page mockup. The sample collection
-includes **Campus Commute** (Commuting) and **Throwback Rotation** (Throwbacks),
-alongside the Studying, Beach, and Workout playlists. Search matches playlist
-titles and categories, including these two new categories.
+My Playlists loads the signed-in student's collection and profile. Search and
+sort owned playlists; **Create Playlist**, **Edit**, and **View** target the real
+pages or selected track dialog. Shuffle changes the dialog's local song order
+without changing stored order or starting audio playback.
 
-**Edit Profile** previews changes to name, username, bio, profile picture, and
-background. **Share** provides a copyable link and Facebook, Twitter/X, Instagram,
-Spotify, and YouTube icons. Facebook and X open sharing destinations; the other
-icons copy the link with instructions. These controls do not publish directly to
-all of those services. Removing a saved playlist offers Undo. Profile and saved
-changes are local to this page and reset on refresh.
+Saved Playlists appears beneath the owned collection. Saves made on Discover,
+Details, or Leaderboard appear here after navigation/refresh. Remove offers
+**Undo**. Saves remain account-specific across refresh and sign-in. **Edit Profile**
+persists display name, unique username, and optional bio; older accounts missing
+a profile can finish setup there. Existing profile imagery displays when present;
+image uploads are not included. Share copies or opens a sharing destination and
+does not automatically publish to social services.
 
 [Open My Playlists](https://bowz-bops.vercel.app/my-playlists)
 
-![My Profile and Playlists mockup with profile banner, owned playlists, and Saved Playlists below](images/screenshots/m1/my-playlists.jpg)
-
-*My Playlists mockup by Katrina Flessas. The November 19 M1 screenshot predates
-the Commuting and Throwbacks sample playlists.*
+![M2 signed-in profile and playlist library](images/screenshots/m2/my-playlists.webp)
 
 ### Leaderboard
 
-The Leaderboard highlights the top three sample playlists and lists all sample
-rankings in **The full rotation**. Its category filters include **Studying**,
-**Commuting**, **Beach**, **Workout**, **Chill**, **Party**, and **Throwbacks**.
-Campus Commute and Throwback Rotation provide sample results for the two added
-categories. Category filters narrow the list; playlist
-controls open track previews, and creator links open sample creator profiles.
-Like and save controls demonstrate local state only and do not update the My
-Playlists collection or a database-backed ranking.
+The leaderboard ranks public playlists by persisted likes. Filter by any of the
+seven categories, view tracks, open creator profiles, and like/save when signed
+in. Rankings and counts use database records rather than independent mock data.
 
 [Open Leaderboard](https://bowz-bops.vercel.app/leaderboard)
 
-![Leaderboard mockup with top-three playlists, category filters, and complete ranking table](images/screenshots/m1/leaderboard.jpg)
-
-*Initial Leaderboard mockup by Katrina Flessas; Mona Mutzenberg owns its M2 development.
-The November 19 M1 screenshot predates the Commuting and Throwbacks filters.*
+![M2 leaderboard rankings](images/screenshots/m2/leaderboard.webp)
 
 ### Original Paper Designs
 
@@ -269,11 +229,9 @@ PostgreSQL hosted on Neon.
 
    Open [localhost:3000](http://localhost:3000). The current seed account emails
    are listed in `config/settings.development.json`; use the private seed password
-   you supplied. Seeding does not replace existing account passwords. At this
-   stage the seed script creates template accounts and template records; playlist
-   fixtures and seed profiles are tracked separately in
-   [application issue #25](https://github.com/bowz-bops/bowz-bops/issues/25).
-   Loading the schema does not automatically connect every page to the database.
+   you supplied. Seeding does not replace existing account passwords. The seed creates demonstration accounts, linked profiles, 17 playlists and 60
+   songs. Existing account passwords are preserved on repeat runs. New users
+   create their own persistent records through the application.
 
 Use `prisma migrate dev` only when intentionally developing a new schema
 migration on a development database. Do not reset or reseed production while
@@ -300,12 +258,12 @@ terminal running the commands. Set the URL to `http://localhost:3000` and use a
 database name such as `bowz_bops_test`. Apply migrations and seed that test
 database before starting. Do not run browser fixtures against shared Neon data.
 
-The M2 My Playlists/Profile tests proposed in
-[PR #51](https://github.com/bowz-bops/bowz-bops/pull/51) create isolated accounts
-and clean up their own records. That PR also documents the save/unsave endpoint
-for the other page owners. Its local lint, production build, migrations, and
-seven Chromium scenarios passed; the PR is separate from the deployed M1 guide
-and screenshots above. Final M2 screenshots will follow the integrated release.
+The M2 suite covers registration, navigation, Discover, Details, Create/Edit,
+Leaderboard, My Playlists, saved playlists, profile editing, and seeded data.
+Fixtures create unique test accounts and clean up their own records. The library
+integration test exercises create → edit → discover → another account saves →
+refresh → unsave. Use the same test-only seed passwords expected by template
+account tests (`changeme` in CI); these are not production credentials.
 
 ### Deployment Instructions
 
@@ -342,13 +300,23 @@ The team tracks assignments and progress on the M1 project board.
 
 ### Milestone 2
 
-M2 will introduce shared playlist models and fictional seed data, connect the
-page mockups to PostgreSQL, and implement persistent playlist creation, editing,
-saving, profile changes, and leaderboard likes. Page owners will update their
-Playwright coverage alongside their features. Documentation and screenshots will
-be refreshed as working features are merged.
+M2 connected the page mockups to PostgreSQL with shared models and seeded
+music data. Account/profile creation, playlist creation/editing, persistent saves
+and likes, profile editing, privacy checks, and leaderboard rankings are
+implemented. Playwright tests cover page behavior and cross-page integration.
+M1 screenshots remain in the repository as development history; the User Guide
+above reflects the integrated M2 release.
 
 [View the M2 Project Board](https://github.com/orgs/bowz-bops/projects/3/views/2)
+
+### Milestone 3
+
+M3 tracks community testing and feedback, social features, accessibility/polish,
+Page Object test coverage, and final documentation. These are planned work, not
+claims about features already available in M2. The board records ownership and
+acceptance criteria for each task.
+
+[View the M3 Project Board](https://github.com/orgs/bowz-bops/projects/4/views/1)
 
 ## Contact Us
 
