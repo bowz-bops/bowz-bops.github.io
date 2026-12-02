@@ -192,32 +192,10 @@ return to Landing, and account-only pages require sign-in again.
 
 ![M2 sign-out confirmation](images/screenshots/m2/sign-out.webp)
 
-### Retained Template Tools
-
-The account menu also retains development-template tools. These are separate
-from the music-sharing workflow. **Add Stuff** accepts an item name, quantity and
-condition; **Submit** saves the item and opens **List Stuff**. **Reset** clears
-unsaved input.
-
-![M2 Add Stuff form](images/screenshots/m2/add-stuff.webp)
-
-**List Stuff** shows the signed-in account's items. **Edit** opens that item's
-form; Submit saves the changes and returns to the list.
-
-![M2 List Stuff table](images/screenshots/m2/list-stuff.webp)
-
-![M2 Edit Stuff form](images/screenshots/m2/edit-stuff.webp)
-
-The **Admin** menu item is available to administrators. Its read-only tables show
-template items and registered users. Ordinary accounts cannot access this page.
-
-![M2 administrator tables](images/screenshots/m2/admin.webp)
-
 ### Access and Missing-Page Feedback
 
-A signed-in account without administrator permission is sent to **Not Authorized**
-when opening Admin. An unknown page or missing creator profile shows **Page not
-found**. Use the navbar to return to Discover or your library. A missing or private
+The **Not Authorized** page provides permission feedback when access is denied.
+An unknown page or missing creator profile shows **Page not found**. Use the navbar to return to Discover or your library. A missing or private
 playlist instead shows **Playlist unavailable** on Playlist Details.
 
 ![M2 authorization feedback](images/screenshots/m2/not-authorized.webp)
@@ -323,9 +301,9 @@ npm run playwright
 ```
 
 Playwright starts the production server itself, so build first. Its specs are in
-`tests/`; each page owner maintains the tests for their page. The existing suite
+`tests/`; each page owner maintains the tests for their page. The suite
 uses page objects in `tests/pages/app-pages.ts` for navigation and shared form
-interactions, plus isolated fixtures and seeded template accounts. GitHub Actions provisions a disposable PostgreSQL
+interactions, plus isolated fixtures and seeded demonstration accounts. GitHub Actions provisions a disposable PostgreSQL
 service, applies migrations, seeds test accounts, then runs lint, build and the
 browser tests.
 
@@ -337,7 +315,8 @@ database before starting. Do not run browser fixtures against shared Neon data.
 
 The M2 suite covers registration, navigation, Discover, Details, Create/Edit,
 Leaderboard, My Playlists, saved playlists, profile editing/photo uploads, seeded data,
-and successful Add/Edit Stuff and Change Password submissions. Password tests verify
+and successful Change Password submissions. Regression tests confirm removed starter routes return 404 and their menu links
+are absent for both regular users and administrators. Password tests verify
 incorrect-current-password rejection and sign-in with the new password.
 Fixtures create unique test accounts and clean up their own records. The library
 integration test exercises create → edit → discover → another account saves →
