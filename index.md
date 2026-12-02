@@ -3,6 +3,8 @@ layout: default
 title: Bowz Bops
 ---
 
+[![Application CI](https://github.com/bowz-bops/bowz-bops/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bowz-bops/bowz-bops/actions/workflows/ci.yml)
+
 ## Overview
 
 Bowz Bops is a music-sharing application for the UH Mānoa
@@ -42,7 +44,7 @@ The application is hosted on Vercel. The live app includes the integrated M2 app
 
 ## User Guide
 
-These screenshots show the integrated M2 release on December 1, 2026, using
+These screenshots show the current integrated M2 release, captured on December 1, 2026 (Hawaiʻi time), using
 seeded demonstration accounts in a disposable local database. The deployed app
 uses the same release with its own account data. Playlists, likes, saves, and text
 profile edits persist in PostgreSQL. Bowz Bops shares music links; it does not host
@@ -57,6 +59,10 @@ buttons stack vertically; tap the menu icon to expand the readable navigation.
 [Open the landing page](https://bowz-bops.vercel.app/)
 
 ![M2 landing page](images/screenshots/m2/landing-page.webp)
+
+On a narrow screen, the landing actions stack and the navbar opens with the menu button:
+
+![M2 mobile landing page](images/screenshots/m2/landing-mobile.webp)
 
 ### Sign In Page
 
@@ -142,6 +148,24 @@ does not automatically publish to social services.
 
 ![M2 signed-in profile and playlist library](images/screenshots/m2/my-playlists.webp)
 
+### Edit Profile and Profile Picture
+
+On My Playlists, choose **Edit Profile**. Change the display name, unique username,
+or optional bio. Choose a JPEG, PNG, or WebP with **Profile picture** to preview a
+square crop, then choose **Save Changes**. **Remove picture** restores initials
+after saving. Close the editor to discard unsaved edits. Profile photos and bio
+are visible on the public creator page; cover-image uploads are planned for M3.
+
+![M2 Edit Profile dialog and photo picker](images/screenshots/m2/edit-profile.webp)
+
+### Public Creator Profiles
+
+Click a creator's name on Discover, Playlist Details, or Leaderboard to visit their
+public profile. It shows their display name, username, bio, picture and public
+playlists. Private playlists and account email addresses are not displayed.
+
+![M2 public creator profile](images/screenshots/m2/public-profile.webp)
+
 ### Leaderboard
 
 The leaderboard ranks public playlists by persisted likes. Filter by any of the
@@ -151,6 +175,54 @@ in. Rankings and counts use database records rather than independent mock data.
 [Open Leaderboard](https://bowz-bops.vercel.app/leaderboard)
 
 ![M2 leaderboard rankings](images/screenshots/m2/leaderboard.webp)
+
+### Change Password
+
+Open the account menu and choose **Change Password**. Enter the current password,
+a new password of 6–40 characters, and matching confirmation. **Change** saves the
+new password only after verifying the current one; incorrect current passwords
+show feedback. **Reset** clears the fields. Sign-in is required.
+
+![M2 Change Password form](images/screenshots/m2/change-password.webp)
+
+### Sign Out
+
+Choose **Sign Out** in the account menu, then confirm on the sign-out page. You
+return to Landing, and account-only pages require sign-in again.
+
+![M2 sign-out confirmation](images/screenshots/m2/sign-out.webp)
+
+### Retained Template Tools
+
+The account menu also retains development-template tools. These are separate
+from the music-sharing workflow. **Add Stuff** accepts an item name, quantity and
+condition; **Submit** saves the item and opens **List Stuff**. **Reset** clears
+unsaved input.
+
+![M2 Add Stuff form](images/screenshots/m2/add-stuff.webp)
+
+**List Stuff** shows the signed-in account's items. **Edit** opens that item's
+form; Submit saves the changes and returns to the list.
+
+![M2 List Stuff table](images/screenshots/m2/list-stuff.webp)
+
+![M2 Edit Stuff form](images/screenshots/m2/edit-stuff.webp)
+
+The **Admin** menu item is available to administrators. Its read-only tables show
+template items and registered users. Ordinary accounts cannot access this page.
+
+![M2 administrator tables](images/screenshots/m2/admin.webp)
+
+### Access and Missing-Page Feedback
+
+A signed-in account without administrator permission is sent to **Not Authorized**
+when opening Admin. An unknown page or missing creator profile shows **Page not
+found**. Use the navbar to return to Discover or your library. A missing or private
+playlist instead shows **Playlist unavailable** on Playlist Details.
+
+![M2 authorization feedback](images/screenshots/m2/not-authorized.webp)
+
+![M2 missing-page feedback](images/screenshots/m2/not-found.webp)
 
 ### Original Paper Designs
 
@@ -252,7 +324,8 @@ npm run playwright
 
 Playwright starts the production server itself, so build first. Its specs are in
 `tests/`; each page owner maintains the tests for their page. The existing suite
-uses seeded template accounts. GitHub Actions provisions a disposable PostgreSQL
+uses page objects in `tests/pages/app-pages.ts` for navigation and shared form
+interactions, plus isolated fixtures and seeded template accounts. GitHub Actions provisions a disposable PostgreSQL
 service, applies migrations, seeds test accounts, then runs lint, build and the
 browser tests.
 
@@ -263,7 +336,9 @@ database name such as `bowz_bops_test`. Apply migrations and seed that test
 database before starting. Do not run browser fixtures against shared Neon data.
 
 The M2 suite covers registration, navigation, Discover, Details, Create/Edit,
-Leaderboard, My Playlists, saved playlists, profile editing, and seeded data.
+Leaderboard, My Playlists, saved playlists, profile editing/photo uploads, seeded data,
+and successful Add/Edit Stuff and Change Password submissions. Password tests verify
+incorrect-current-password rejection and sign-in with the new password.
 Fixtures create unique test accounts and clean up their own records. The library
 integration test exercises create → edit → discover → another account saves →
 refresh → unsave. Use the same test-only seed passwords expected by template
@@ -316,7 +391,7 @@ above reflects the integrated M2 release.
 ### Milestone 3
 
 M3 tracks community testing and feedback, social features, accessibility/polish,
-Page Object test coverage, and final documentation. These are planned work, not
+continued acceptance-test improvements, and final documentation. These are planned work, not
 claims about features already available in M2. The board records ownership and
 acceptance criteria for each task.
 
