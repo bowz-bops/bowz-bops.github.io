@@ -119,7 +119,7 @@ and duration in seconds are optional. Add or remove songs, reorder with drag-and
 or Move up/Move down, and use **Finish** to save and open the playlist in My Playlists.
 **Reset** discards unsaved changes. Use **Add cover** to choose a JPEG, PNG,
 or WebP up to 10 MB. The editor previews the compressed cover before saving.
-Use Spotify track links for songs.
+Use Spotify track links for songs. **Fill from Spotify** can look up the title. Artist, year, and duration are available when the server has Spotify API access.
 
 [Open Create Playlist](https://bowz-bops.vercel.app/create-playlist)
 
@@ -140,7 +140,7 @@ Removing it restores the generated playlist artwork after you save.
 My Playlists loads the signed-in student's collection and profile. Search and
 sort owned playlists; **Create Playlist**, **Edit**, and **View** target the real
 pages or selected track dialog. Shuffle changes the dialog's local song order
-without changing stored order or starting audio playback.
+without changing stored order or starting audio playback. Use **Spotify preview** beside a track to open its inline player.
 
 Saved Playlists appears beneath the owned collection. Saves made on Discover,
 Details, or Leaderboard appear here after navigation/refresh. Remove offers
@@ -399,17 +399,13 @@ M2 connected the page mockups to PostgreSQL with shared models and seeded
 music data. Account/profile creation, playlist creation/editing, persistent saves
 and likes, profile editing, privacy checks, and leaderboard rankings are
 implemented. Playwright tests cover page behavior and cross-page integration.
-M1 screenshots remain in the repository as development history; the User Guide
-above reflects the integrated M2 release.
+M1 and M2 screenshots remain in the repository as development history.
 
 [View the M2 Project Board](https://github.com/orgs/bowz-bops/projects/3/views/2)
 
 ### Milestone 3
 
-M3 tracks community testing and feedback, social features, accessibility/polish,
-continued acceptance-test improvements, and final documentation. These are planned work, not
-claims about features already available in M2. The board records ownership and
-acceptance criteria for each task.
+M3 added Discover People, playlist discussions, customizable profile and playlist covers, and My Life in 3 Songs. The team also expanded the demo playlists and Playwright coverage. Community testing informed mobile photo handling, required-field labels, and inline Spotify previews. The M3 board records ownership and the remaining work.
 
 [View the M3 Project Board](https://github.com/orgs/bowz-bops/projects/4/views/1)
 
