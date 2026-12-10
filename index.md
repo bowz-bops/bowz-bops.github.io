@@ -238,6 +238,14 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 Jyn’s feedback led to a fallback for loading phone photos, visible required-field labels for meaningful songs, and inline Spotify previews in My Playlists. **Fill from Spotify** can look up the track title. Artist lookup depends on Spotify API access. The placement of upload error messages still needs work. [Changes from this feedback](https://github.com/bowz-bops/bowz-bops/pull/107).
 
+### Anonymous
+
+After creating a playlist, the confirmation screen still offered **Save playlist**. This tester suggested removing that option for the playlist’s creator immediately after creation.
+
+### Anonymous
+
+The embedded Spotify player sounded loud to this tester, who couldn’t find a volume control. They also suggested opening Discover Music by default so visitors can browse playlists before signing in.
+
 ## Developer Guide
 
 ### Technology
