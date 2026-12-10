@@ -7,20 +7,13 @@ title: Bowz Bops
 
 ## Overview
 
-Bowz Bops is a music-sharing application for the UH Mānoa
-community. Students can create playlists, share their favorite
-songs, and discover playlists for studying, working out,
-partying, or going to the beach.
+Bowz Bops gives UH Mānoa students a place to find campus playlists and meet
+classmates through music. Browse by major, find students with overlapping artists or songs, and see the stories behind their favorite tracks.
 
-Users can organize songs into playlists and provide information
-such as the song title, artist, optional year/genre/duration, and a required
-Spotify track link. They can browse other users' playlists
-and like their favorites.
-
-Bowz Bops focuses on music shared by the campus community.
-User profiles, personal playlists, and likes provide an
-individual experience, while category rankings help students
-discover popular playlists.
+Students create playlists for studying, commuting, the beach, workouts, and
+other campus routines. They can save favorites, like public mixes, and discuss
+the songs on a playlist. Public profiles bring a student's music, interests,
+and playlists together in one place.
 
 ### Project Links
 
@@ -40,15 +33,13 @@ accessible with read-only access.
 
 [Visit the live Bowz Bops application](https://bowz-bops.vercel.app/).
 
-The application is hosted on Vercel. The live app includes the integrated M2 application: account creation, database-backed playlists, profile editing, saves, likes, and category rankings.
+The M3 application is hosted on Vercel and uses PostgreSQL on Neon. The live release includes Discover People, playlist discussions, customizable profiles, and playlist cover uploads.
 
 ## User Guide
 
-These screenshots show the current integrated M2 release, captured on December 1, 2026 (Hawaiʻi time), using
-seeded demonstration accounts in a disposable local database. The deployed app
-uses the same release with its own account data. Playlists, likes, saves, and text
-profile edits persist in PostgreSQL. Bowz Bops shares music links; it does not host
-audio. Spotify previews depend on Spotify availability and browser settings.
+The latest screenshots use demonstration data. The authorization and missing-page examples retain their M2 screenshots. Playlists, likes, saves,
+comments, and profiles persist in PostgreSQL. Spotify provides embedded previews
+and opens full tracks on its own service.
 
 ### Landing Page
 
@@ -58,11 +49,11 @@ buttons stack vertically; tap the menu icon to expand the readable navigation.
 
 [Open the landing page](https://bowz-bops.vercel.app/)
 
-![M2 landing page](images/screenshots/m2/landing-page.webp)
+![M3 landing page](images/screenshots/m3/landing-page.webp)
 
 On a narrow screen, the landing actions stack and the navbar opens with the menu button:
 
-![M2 mobile landing page](images/screenshots/m2/landing-mobile.webp)
+![M3 mobile landing page](images/screenshots/m3/landing-mobile.webp)
 
 ### Sign In Page
 
@@ -71,7 +62,7 @@ incorrect credentials show feedback. Seed passwords are shared privately.
 
 [Open Sign In](https://bowz-bops.vercel.app/auth/signin)
 
-![M2 sign-in form](images/screenshots/m2/sign-in.webp)
+![M3 sign-in form](images/screenshots/m3/sign-in.webp)
 
 ### Create Account Page
 
@@ -81,9 +72,9 @@ and can be added later through Edit Profile. Registration opens My Playlists.
 
 [Open Create Account](https://bowz-bops.vercel.app/auth/signup)
 
-![M2 registration form](images/screenshots/m2/create-account.webp)
+![M3 registration form](images/screenshots/m3/create-account.webp)
 
-### Discover Playlists
+### Discover Music
 
 Browse public playlists in Studying, Commuting, Beach, Workout, Chill, Party, and
 Throwbacks. Search by playlist, creator, or keywords; expand category sections to
@@ -92,18 +83,33 @@ and share playlists. Private playlists are excluded.
 
 [Open Discover](https://bowz-bops.vercel.app/discover)
 
-![M2 public playlist discovery](images/screenshots/m2/discover.webp)
+![M3 public playlist discovery](images/screenshots/m3/discover.webp)
+
+### Discover People
+
+Open **Discover People** to browse public student profiles by major or search
+for an artist. Sign in and add your major and favorite music to use **My major**
+and see shared artists or songs. Open a result to see that student's profile
+and public playlists.
+
+[Open Discover People](https://bowz-bops.vercel.app/discover-people)
+
+![M3 Discover People](images/screenshots/m3/discover-people.webp)
 
 ### Playlist Details
 
 Open a playlist to see its creator, category, ordered songs, available duration,
 and Spotify track links. Search and sort the track list, select a Spotify preview,
 and use persistent like/save controls when signed in. Missing or inaccessible
-playlists show an unavailable message. Comments and song suggestions are M3 work.
+playlists show an unavailable message.
 
-[Open Playlist Details](https://bowz-bops.vercel.app/playlist-details)
+The **Discussion** section appears below the songs. Sign in to post a comment
+or delete one you wrote. Guests can read public discussions. Song suggestions
+from other users are deferred.
 
-![M2 playlist details and tracks](images/screenshots/m2/playlist-details.webp)
+[Open an example playlist](https://bowz-bops.vercel.app/playlist-details?playlist=17)
+
+![M3 playlist discussion](images/screenshots/m3/discussion.webp)
 
 ### Create Playlist
 
@@ -111,20 +117,23 @@ Signed-in students enter a name, category, visibility, and at least one song.
 Each song requires a title, artist, and valid Spotify track link; year, genre,
 and duration in seconds are optional. Add or remove songs, reorder with drag-and-drop
 or Move up/Move down, and use **Finish** to save and open the playlist in My Playlists.
-**Reset** discards unsaved changes. YouTube links are not accepted.
+**Reset** discards unsaved changes. Use **Add cover** to choose a JPEG, PNG,
+or WebP up to 10 MB. The editor previews the compressed cover before saving.
+Use Spotify track links for songs.
 
 [Open Create Playlist](https://bowz-bops.vercel.app/create-playlist)
 
-![M2 playlist creation form](images/screenshots/m2/create-playlist.webp)
+![M3 playlist creation form](images/screenshots/m3/create-playlist.webp)
 
 ### Edit Playlist
 
 Use **Edit** on an owned playlist card in My Playlists. The form loads that
 playlist's actual ID and stored songs. Change fields or track order and choose
 **Finish** to persist changes; **Reset** restores the loaded version. The server
-checks ownership, so another student's playlist cannot be edited.
+checks ownership. Use the cover controls to replace or remove your image.
+Removing it restores the generated playlist artwork after you save.
 
-![M2 editing a selected owned playlist](images/screenshots/m2/edit-playlist.webp)
+![M3 editing a selected owned playlist](images/screenshots/m3/edit-playlist.webp)
 
 ### My Profile and Playlists
 
@@ -136,35 +145,36 @@ without changing stored order or starting audio playback.
 Saved Playlists appears beneath the owned collection. Saves made on Discover,
 Details, or Leaderboard appear here after navigation/refresh. Remove offers
 **Undo**. Saves remain account-specific across refresh and sign-in. **Edit Profile**
-persists display name, unique username, and optional bio; older accounts missing
-a profile can finish setup there. Use the **Profile picture** picker in Edit Profile to choose a JPEG, PNG, or WebP
-(up to 10 MB and 16 megapixels). A square preview appears before saving;
-**Save Changes** persists the picture on My Playlists and your public creator
-profile. **Remove picture** followed by Save Changes restores initials. Pictures
-are public. Banner-image uploads are not included. Share copies or opens a sharing destination and
-does not automatically publish to social services.
+opens a full page. My Playlists displays your profile picture and banner, optional
+details and social links, and your **My life in 3 songs** selections. The playlist
+share control opens the share options or copies a link you can send yourself.
 
 [Open My Playlists](https://bowz-bops.vercel.app/my-playlists)
 
-![M2 signed-in profile and playlist library](images/screenshots/m2/my-playlists.webp)
+![M3 signed-in profile and playlist library](images/screenshots/m3/my-playlists.webp)
 
-### Edit Profile and Profile Picture
+### Edit Profile
 
-On My Playlists, choose **Edit Profile**. Change the display name, unique username,
-or optional bio. Choose a JPEG, PNG, or WebP with **Profile picture** to preview a
-square crop, then choose **Save Changes**. **Remove picture** restores initials
-after saving. Close the editor to discard unsaved edits. Profile photos and bio
-are visible on the public creator page; cover-image uploads are planned for M3.
+From My Playlists, select **Edit Profile**. You can update your name, username,
+bio, major, hobbies, favorite artists, and social links. Upload a picture for
+the circular avatar and choose a separate cover photo. For a banner that fills
+the header, select **Fill** and adjust **Crop position** before saving. Remove
+either image to restore its default. Choose **Save Changes** to publish your edits.
 
-![M2 Edit Profile dialog and photo picker](images/screenshots/m2/edit-profile.webp)
+Under **My life in 3 songs**, add up to three Spotify tracks and explain why
+they matter to you. Visitors can listen to available embedded previews or open
+the track on Spotify to save it to their library there.
+
+![M3 full-page profile editor](images/screenshots/m3/edit-profile.webp)
 
 ### Public Creator Profiles
 
-Click a creator's name on Discover, Playlist Details, or Leaderboard to visit their
-public profile. It shows their display name, username, bio, picture and public
-playlists. Private playlists and account email addresses are not displayed.
+Select a creator's name on Discover Music, Discover People, Playlist Details,
+or Leaderboard. Their profile shows the information they chose to publish,
+including social profile links, songs with stories, and public playlists.
+Private playlists and account email addresses stay private.
 
-![M2 public creator profile](images/screenshots/m2/public-profile.webp)
+![M3 public creator profile](images/screenshots/m3/public-profile.webp)
 
 ### Leaderboard
 
@@ -174,7 +184,7 @@ in. Rankings and counts use database records rather than independent mock data.
 
 [Open Leaderboard](https://bowz-bops.vercel.app/leaderboard)
 
-![M2 leaderboard rankings](images/screenshots/m2/leaderboard.webp)
+![M3 leaderboard rankings](images/screenshots/m3/leaderboard.webp)
 
 ### Change Password
 
@@ -183,14 +193,14 @@ a new password of 6–40 characters, and matching confirmation. **Change** saves
 new password only after verifying the current one; incorrect current passwords
 show feedback. **Reset** clears the fields. Sign-in is required.
 
-![M2 Change Password form](images/screenshots/m2/change-password.webp)
+![M3 Change Password form](images/screenshots/m3/change-password.webp)
 
 ### Sign Out
 
 Choose **Sign Out** in the account menu, then confirm on the sign-out page. You
 return to Landing, and account-only pages require sign-in again.
 
-![M2 sign-out confirmation](images/screenshots/m2/sign-out.webp)
+![M3 sign-out confirmation](images/screenshots/m3/sign-out.webp)
 
 ### Access and Missing-Page Feedback
 
@@ -218,8 +228,7 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 Community feedback has not yet been collected.
 
-This section will describe feedback from UH Mānoa users and
-changes made in response to their suggestions.
+We will publish anonymized feedback from UH Mānoa testers and link the changes it informs after testing.
 
 ## Developer Guide
 
@@ -236,7 +245,7 @@ changes made in response to their suggestions.
 
 ### Local Installation
 
-Use Node.js 24 LTS, npm, Git, and a PostgreSQL database. The application uses
+Use Node.js 24 LTS with its bundled npm, Git, and PostgreSQL 18 (the version used by CI). The application uses
 Next.js 16, React 19, Prisma 7, and NextAuth. You can use a local PostgreSQL
 server; pgAdmin is an optional database client. The deployed application uses
 PostgreSQL hosted on Neon.
@@ -283,8 +292,7 @@ PostgreSQL hosted on Neon.
 
    Open [localhost:3000](http://localhost:3000). The current seed account emails
    are listed in `config/settings.development.json`; use the private seed password
-   you supplied. Seeding does not replace existing account passwords. The seed creates demonstration accounts, linked profiles, 17 playlists and 60
-   songs. Existing account passwords are preserved on repeat runs. New users
+   you supplied. Seeding does not replace existing account passwords. The seed creates demonstration accounts, linked profiles, 17 demo playlists with their configured tracks. Existing account passwords are preserved on repeat runs. New users
    create their own persistent records through the application.
 
 Use `prisma migrate dev` only when intentionally developing a new schema
@@ -313,15 +321,27 @@ terminal running the commands. Set the URL to `http://localhost:3000` and use a
 database name such as `bowz_bops_test`. Apply migrations and seed that test
 database before starting. Do not run browser fixtures against shared Neon data.
 
-The M2 suite covers registration, navigation, Discover, Details, Create/Edit,
-Leaderboard, My Playlists, saved playlists, profile editing/photo uploads, seeded data,
-and successful Change Password submissions. Regression tests confirm removed starter routes return 404 and their menu links
+The M3 suite covers registration, navigation, Discover Music, Details and comments,
+Create/Edit, cover uploads, Leaderboard, saved playlists, profile editing, seeded data,
+and Change Password. Regression tests confirm removed starter routes return 404 and their menu links
 are absent for both regular users and administrators. Password tests verify
 incorrect-current-password rejection and sign-in with the new password.
 Fixtures create unique test accounts and clean up their own records. The library
 integration test exercises create → edit → discover → another account saves →
-refresh → unsave. Use the same test-only seed passwords expected by template
-account tests (`changeme` in CI); these are not production credentials.
+refresh → unsave. CI uses a disposable test database and test-only credentials.
+
+### Make and Review a Change
+
+Routes and route handlers are under `src/app/`, shared UI is in
+`src/components/`, and shared validation and database access are in `src/lib/`.
+The Prisma schema and checked-in migrations live under `prisma/`.
+For a playlist form change, start with `src/components/music/PlaylistEditor.tsx`
+and the Create/Edit specs. Update the shared Page Object when the form interaction
+changes, then run the relevant specs locally.
+
+Create an `issue-XX` branch from the latest `main`, commit your changes, and open
+a PR referencing the issue. GitHub Actions runs Chromium, Firefox, and WebKit
+against its own PostgreSQL service. Review the PR and CI before merging.
 
 ### Deployment Instructions
 
@@ -335,7 +355,10 @@ the intended Neon branch for each deployment environment. Preview/development
 should use the team's designated nonproduction branch. Configure the
 application authentication secret there as well. A local `AUTH_URL` value must
 not be copied into a hosted deployment. Seed passwords are needed only in the
-environment that explicitly runs the seed command; do not seed on every build.
+environment that explicitly runs the seed command. The build generates Prisma
+and applies checked-in migrations on production. Preview builds skip migrations
+by default. Set `APPLY_PREVIEW_MIGRATIONS=1` only on a preview configured with
+its own disposable Neon branch.
 
 A database connected through `DATABASE_URL` can work even when Vercel's Storage
 list is empty. Neon manages the PostgreSQL database, and Vercel runs the app.
