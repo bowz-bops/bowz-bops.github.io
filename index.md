@@ -228,23 +228,21 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 ### Jyn
 
-> So the photo uploads just aren't working from my phone, right - tells me invalid file or something. And not next to the image selector button.
->
-> Then, I played with the meaningful songs on my profile and didn't know I needed Spotify links for them until I submitted and got errors.
->
-> That was cool, though, the Spotify player widget thing was right there. But when I made a Playlist (and the images there didn't work, either), the Playlist just had simple blue links to the Spotify site, not the nice widgets.
->
-> Oh, and if I have to provide a Spotify link... can't you get the artist and title from Spotify?
+- Profile and playlist cover uploads failed on her phone. The error appeared away from the image picker.
+- She only learned that meaningful songs require Spotify links after trying to save.
+- She liked the Spotify player on her profile and wanted the same preview option for playlist tracks.
+- She suggested filling in the song title and artist from the Spotify link.
 
-Jyn’s feedback led to a fallback for loading phone photos, visible required-field labels for meaningful songs, and inline Spotify previews in My Playlists. **Fill from Spotify** can look up the track title. Artist lookup depends on Spotify API access. The placement of upload error messages still needs work. [Changes from this feedback](https://github.com/bowz-bops/bowz-bops/pull/107).
+**Changes made** — Added a phone-photo upload fallback, visible required-field labels, inline Spotify previews in My Playlists, and **Fill from Spotify**. Title lookup is available, and artist lookup depends on Spotify API access. Upload error placement still needs work. [App PR #107](https://github.com/bowz-bops/bowz-bops/pull/107)
 
 ### Anonymous
 
-After creating a playlist, the confirmation screen still offered **Save playlist**. This tester suggested removing that option for the playlist’s creator immediately after creation.
+- After creating a playlist, the confirmation screen still offered **Save playlist**. The tester suggested removing that option for the playlist’s creator immediately after creation.
 
 ### Anonymous
 
-The embedded Spotify player sounded loud to this tester, who couldn’t find a volume control. They also suggested opening Discover Music by default so visitors can browse playlists before signing in.
+- The embedded Spotify player sounded loud, and the tester couldn’t find a volume control.
+- The tester suggested opening **Discover Music** by default so visitors can browse playlists before signing in.
 
 ## Developer Guide
 
