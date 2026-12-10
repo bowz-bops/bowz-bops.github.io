@@ -226,9 +226,17 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 ## Community Feedback
 
-Community feedback has not yet been collected.
+### Jyn
 
-We will publish anonymized feedback from UH Mānoa testers and link the changes it informs after testing.
+> So the photo uploads just aren't working from my phone, right - tells me invalid file or something. And not next to the image selector button.
+>
+> Then, I played with the meaningful songs on my profile and didn't know I needed Spotify links for them until I submitted and got errors.
+>
+> That was cool, though, the Spotify player widget thing was right there. But when I made a Playlist (and the images there didn't work, either), the Playlist just had simple blue links to the Spotify site, not the nice widgets.
+>
+> Oh, and if I have to provide a Spotify link... can't you get the artist and title from Spotify?
+
+Jyn’s feedback led to a fallback for loading phone photos, visible required-field labels for meaningful songs, and inline Spotify previews in My Playlists. **Fill from Spotify** can look up the track title. Artist lookup depends on Spotify API access. The placement of upload error messages still needs work. [Changes from this feedback](https://github.com/bowz-bops/bowz-bops/pull/107).
 
 ## Developer Guide
 
