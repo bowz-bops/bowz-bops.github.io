@@ -41,24 +41,15 @@ The latest screenshots use demonstration data. The authorization and missing-pag
 comments, and profiles persist in PostgreSQL. Spotify provides embedded previews
 and opens full tracks on its own service.
 
-### Landing Page
+### First Visit
 
-The landing page introduces the campus music directory. Use **Sign In** or
-**Create Account**, or browse Discover and Leaderboard through the shared navbar. On phones, the
-buttons stack vertically; tap the menu icon to expand the readable navigation.
+Open Bowz Bops while signed out to browse **Discover Music**. Sign in to create, save, like, or discuss playlists. On phones, use the menu button to open the navigation.
 
-[Open the landing page](https://bowz-bops.vercel.app/)
-
-![M3 landing page](images/screenshots/m3/landing-page.webp)
-
-On a narrow screen, the landing actions stack and the navbar opens with the menu button:
-
-![M3 mobile landing page](images/screenshots/m3/landing-mobile.webp)
+[Open Bowz Bops](https://bowz-bops.vercel.app/)
 
 ### Sign In Page
 
-Sign in with your email and password. Successful sign-in opens My Playlists;
-incorrect credentials show feedback. Seed passwords are shared privately.
+Sign in with your email and password. Signing in normally opens **My Playlists**. If an action prompted you to sign in, you return to the page you were using. Incorrect credentials show an error.
 
 [Open Sign In](https://bowz-bops.vercel.app/auth/signin)
 
@@ -78,7 +69,7 @@ and can be added later through Edit Profile. Registration opens My Playlists.
 
 Browse public playlists in Studying, Commuting, Beach, Workout, Chill, Party, and
 Throwbacks. Search by playlist, creator, or keywords; expand category sections to
-see more. Creator names open public profiles. Signed-in users can like, save,
+see more. Preview a playlist to see up to five tracks, then use the details link for the full list and discussion. Creator names open public profiles. Signed-in users can like, save,
 and share playlists. Private playlists are excluded.
 
 [Open Discover](https://bowz-bops.vercel.app/discover)
@@ -113,13 +104,13 @@ from other users are deferred.
 
 ### Create Playlist
 
-Signed-in students enter a name, category, visibility, and at least one song.
+Signed-in students enter a name, category, and visibility. Add songs manually or paste a shareable link into **Spotify playlist link** and choose **Import Spotify tracks**. Imported and manually added songs share one editable list. Bowz Bops saves up to 200 songs per playlist, depending on which tracks Spotify makes available. You can also save a Spotify playlist link on its own to use the embedded player.
 Each song requires a title, artist, and valid Spotify track link; year, genre,
 and duration in seconds are optional. Add or remove songs, reorder with drag-and-drop
 or Move up/Move down, and use **Finish** to save and open the playlist in My Playlists.
 **Reset** discards unsaved changes. Use **Add cover** to choose a JPEG, PNG,
 or WebP up to 10 MB. The editor previews the compressed cover before saving.
-Use Spotify track links for songs. **Fill from Spotify** can look up the title. Artist, year, and duration are available when the server has Spotify API access.
+**Fill from Spotify** fills in available track information. Review the result and supply any missing required fields. Genre is optional and entered manually.
 
 [Open Create Playlist](https://bowz-bops.vercel.app/create-playlist)
 
@@ -143,7 +134,7 @@ pages or selected track dialog. Shuffle changes the dialog's local song order
 without changing stored order or starting audio playback. Use **Spotify preview** beside a track to open its inline player.
 
 Saved Playlists appears beneath the owned collection. Saves made on Discover,
-Details, or Leaderboard appear here after navigation/refresh. Remove offers
+Details, or Leaderboard appear here after navigation or refresh. **View** opens the playlist details page, where you can like or comment. Remove offers
 **Undo**. Saves remain account-specific across refresh and sign-in. **Edit Profile**
 opens a full page. My Playlists displays your profile picture and banner, optional
 details and social links, and your **My life in 3 songs** selections. The playlist
@@ -198,7 +189,7 @@ show feedback. **Reset** clears the fields. Sign-in is required.
 ### Sign Out
 
 Choose **Sign Out** in the account menu, then confirm on the sign-out page. You
-return to Landing, and account-only pages require sign-in again.
+return to **Discover Music**, and account-only pages require sign-in again.
 
 ![M3 sign-out confirmation](images/screenshots/m3/sign-out.webp)
 
@@ -233,7 +224,7 @@ The initial sketches remain available for comparison with the implemented M1 moc
 - She liked the Spotify player on her profile and wanted the same preview option for playlist tracks.
 - She suggested filling in the song title and artist from the Spotify link.
 
-**Changes made** — Added a phone-photo upload fallback, visible required-field labels, inline Spotify previews in My Playlists, and **Fill from Spotify**. Title lookup is available, and artist lookup depends on Spotify API access. [App PR #107](https://github.com/bowz-bops/bowz-bops/pull/107)
+**Changes made** — Added a phone-photo upload fallback, visible required-field labels, inline Spotify previews in My Playlists, and **Fill from Spotify**. A follow-up expanded autofill with metadata from Spotify’s public player. [App PR #113](https://github.com/bowz-bops/bowz-bops/pull/113) [App PR #107](https://github.com/bowz-bops/bowz-bops/pull/107)
 
 **Follow-up fix released** — Profile picture, profile cover, and playlist cover upload errors now appear next to the affected picker. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
 
@@ -264,6 +255,11 @@ The initial sketches remain available for comparison with the implemented M1 moc
 - During preview testing, a teammate noticed that imported tracks and manually added songs appeared separately after saving.
 
 **Changes made** — Users can paste a Spotify playlist link, import tracks, and add a description. Imported and manually added songs now appear together in one ordered Bowz Bops track list after saving. The importer supports up to 200 tracks when Spotify provides access. A 200-track import was verified in preview. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+
+### Follow-up from Jyn
+
+- **Saved Playlists:** The track preview made it hard to reach the Like button. **View** now opens the playlist details page. [App PR #118](https://github.com/bowz-bops/bowz-bops/pull/118)
+- **Like status on reload:** A previously liked playlist briefly displayed **Like**. The details page now shows a loading state until it knows whether you’ve liked the playlist. [App PR #119](https://github.com/bowz-bops/bowz-bops/pull/119)
 
 ## Developer Guide
 
@@ -327,7 +323,7 @@ PostgreSQL hosted on Neon.
 
    Open [localhost:3000](http://localhost:3000). The current seed account emails
    are listed in `config/settings.development.json`; use the private seed password
-   you supplied. Seeding does not replace existing account passwords. The seed creates demonstration accounts, linked profiles, 17 demo playlists with their configured tracks. Existing account passwords are preserved on repeat runs. New users
+   you supplied. Seeding creates demonstration accounts, profiles, and playlists. Repeat runs preserve existing account passwords. New users
    create their own persistent records through the application.
 
 Use `prisma migrate dev` only when intentionally developing a new schema
@@ -357,8 +353,7 @@ database name such as `bowz_bops_test`. Apply migrations and seed that test
 database before starting. Do not run browser fixtures against shared Neon data.
 
 The M3 suite covers registration, navigation, Discover Music, Details and comments,
-Create/Edit, cover uploads, Leaderboard, saved playlists, profile editing, seeded data,
-and Change Password. Regression tests confirm removed starter routes return 404 and their menu links
+Discover People, Create/Edit, cover uploads, Leaderboard, saved playlists, profile editing, public creator profiles, seeded data, Spotify import and track autofill, and Change Password. Regression tests confirm removed starter routes return 404 and their menu links
 are absent for both regular users and administrators. Password tests verify
 incorrect-current-password rejection and sign-in with the new password.
 Fixtures create unique test accounts and clean up their own records. The library
@@ -429,6 +424,8 @@ M1 and M2 screenshots remain in the repository as development history.
 Milestone 3 added Discover People, playlist discussions, customizable profiles and playlist covers, and **My Life in 3 Songs**. The team expanded the demo playlists and added Playwright coverage for the new flows.
 
 Community testing led to a **Discover Music** landing page for signed-out visitors, upload errors beside the affected picker, clearer labels for required Spotify links, and inline track previews. Playlist popups show up to five songs and hide **Save playlist** from the creator. Users can paste an eligible Spotify playlist link, add a description, and import up to 200 tracks when Spotify provides access. Imported and manually added songs appear together in one ordered Bowz Bops list.
+
+The checked-in [seed catalog](https://github.com/bowz-bops/bowz-bops/blob/84126f297fd2c3d9e09cd381e58134c2ae988c7d/config/settings.development.json) contains 17 demo playlists across seven categories and 93 configured track entries, including 81 direct Spotify track links. Tracks can appear in multiple playlists. These counts describe the seed fixture. Members can also create and share their own mixes and profiles on the live app.
 
 [View the M3 Project Board](https://github.com/orgs/bowz-bops/projects/4/views/1)
 
