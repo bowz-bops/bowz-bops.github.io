@@ -241,7 +241,7 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 - After creating a playlist, the confirmation screen still offered **Save playlist**. The tester suggested removing that option for the playlist’s creator immediately after creation.
 
-**Changes made in preview** — The popup no longer shows **Save playlist** when creators finish making a playlist or reopen their own playlist from **My Playlists**. Other listeners can still save it. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+**Changes released** — The popup no longer shows **Save playlist** when creators finish making a playlist or reopen their own playlist from **My Playlists**. Other listeners can still save it. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
 
 ### Anonymous
 
@@ -263,7 +263,7 @@ The initial sketches remain available for comparison with the implemented M1 moc
 - The tester suggested bringing an existing Spotify playlist into Bowz Bops, then adding a short caption, to avoid entering every song by hand.
 - During preview testing, a teammate noticed that imported tracks and manually added songs appeared separately after saving.
 
-**Changes made in preview** — Users can paste a Spotify playlist link, import tracks, and add a description. Imported and manually added songs now appear together in one ordered Bowz Bops track list after saving. The updated importer was tested with a 200-track import. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+**Changes released** — Users can paste a Spotify playlist link, import tracks, and add a description. Imported and manually added songs now appear together in one ordered Bowz Bops track list after saving. The importer supports up to 200 tracks when Spotify provides access. A 200-track import was verified in preview. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
 
 ## Developer Guide
 
