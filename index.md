@@ -246,6 +246,8 @@ The initial sketches remain available for comparison with the implemented M1 moc
 - The embedded Spotify player sounded loud, and the tester couldn’t find a volume control.
 - The tester suggested opening **Discover Music** by default so visitors can browse playlists before signing in.
 
+**Volume control** — Spotify’s embedded player offers no volume control that Bowz Bops can add. Listeners can adjust playback volume using their device’s volume controls.
+
 ### Anonymous
 
 - The playlist preview already showed every song in the tester’s playlist, so **View full list of songs** was confusing. The tester suggested showing only 5–10 songs in the popup if it keeps that link.
