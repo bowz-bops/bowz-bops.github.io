@@ -235,7 +235,7 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 **Changes made** — Added a phone-photo upload fallback, visible required-field labels, inline Spotify previews in My Playlists, and **Fill from Spotify**. Title lookup is available, and artist lookup depends on Spotify API access. [App PR #107](https://github.com/bowz-bops/bowz-bops/pull/107)
 
-**Follow-up fix in review** — Profile picture, profile cover, and playlist cover upload errors now appear next to the affected picker. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
+**Follow-up fix released** — Profile picture, profile cover, and playlist cover upload errors now appear next to the affected picker. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
 
 ### Anonymous
 
@@ -250,13 +250,13 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 **Volume control** — Spotify’s embedded player offers no volume control that Bowz Bops can add. Listeners can adjust playback volume using their device’s volume controls.
 
-**Landing-page fix in review** — Signed-out visitors now land on **Discover Music**. Signing in normally opens **My Playlists**. Signing in from an action returns visitors to the playlist or page they were using. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
+**Landing-page fix released** — Signed-out visitors now land on **Discover Music**. Signing in normally opens **My Playlists**. Signing in from an action returns visitors to the playlist or page they were using. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
 
 ### Anonymous
 
 - The playlist preview already showed every song in the tester’s playlist, so **View full list of songs** was confusing. The tester suggested showing only 5–10 songs in the popup if it keeps that link.
 
-**Fix in review** — The playlist popup shows up to five songs. Longer playlists link to **View full list of songs** with the total track count. Shorter playlists link to **View playlist details**. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
+**Fix released** — The playlist popup shows up to five songs. Longer playlists link to **View full list of songs** with the total track count. Shorter playlists link to **View playlist details**. [App PR #117](https://github.com/bowz-bops/bowz-bops/pull/117)
 
 ### Anonymous
 
