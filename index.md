@@ -244,6 +244,17 @@ The initial sketches remain available for comparison with the implemented M1 moc
 - The embedded Spotify player sounded loud, and the tester couldn’t find a volume control.
 - The tester suggested opening **Discover Music** by default so visitors can browse playlists before signing in.
 
+### Anonymous
+
+- The playlist preview already showed every song in the tester’s playlist, so **View full list of songs** was confusing. The tester suggested showing only 5–10 songs in the popup if it keeps that link.
+
+### Anonymous
+
+- The tester suggested bringing an existing Spotify playlist into Bowz Bops, then adding a short caption, to avoid entering every song by hand.
+- During preview testing, a teammate noticed that imported tracks and manually added songs appeared separately after saving.
+
+**Changes made in preview** — Users can paste a Spotify playlist link, import tracks, and add a description. Imported and manually added songs now appear together in one ordered Bowz Bops track list after saving. The updated importer was tested with a 200-track import. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+
 ## Developer Guide
 
 ### Technology
