@@ -239,6 +239,8 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 - After creating a playlist, the confirmation screen still offered **Save playlist**. The tester suggested removing that option for the playlist’s creator immediately after creation.
 
+**Changes made in preview** — The popup no longer shows **Save playlist** when creators finish making a playlist or reopen their own playlist from **My Playlists**. Other listeners can still save it. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+
 ### Anonymous
 
 - The embedded Spotify player sounded loud, and the tester couldn’t find a volume control.
