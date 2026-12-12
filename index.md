@@ -33,7 +33,7 @@ accessible with read-only access.
 
 [Visit the live Bowz Bops application](https://bowz-bops.vercel.app/).
 
-The M3 application is hosted on Vercel and uses PostgreSQL on Neon. The live release includes Discover People, playlist discussions, customizable profiles, and playlist cover uploads.
+The M3 application is hosted on Vercel and uses PostgreSQL on Neon. The live release includes Discover People, playlist discussions, customizable profiles, playlist cover uploads, and Spotify playlist import.
 
 ## User Guide
 
@@ -426,7 +426,9 @@ M1 and M2 screenshots remain in the repository as development history.
 
 ### Milestone 3
 
-M3 added Discover People, playlist discussions, customizable profile and playlist covers, and My Life in 3 Songs. The team also expanded the demo playlists and Playwright coverage. Community testing informed mobile photo handling, required-field labels, and inline Spotify previews. The M3 board records ownership and the remaining work.
+Milestone 3 added Discover People, playlist discussions, customizable profiles and playlist covers, and **My Life in 3 Songs**. The team expanded the demo playlists and added Playwright coverage for the new flows.
+
+Community testing led to a **Discover Music** landing page for signed-out visitors, upload errors beside the affected picker, clearer labels for required Spotify links, and inline track previews. Playlist popups show up to five songs and hide **Save playlist** from the creator. Users can paste an eligible Spotify playlist link, add a description, and import up to 200 tracks when Spotify provides access. Imported and manually added songs appear together in one ordered Bowz Bops list.
 
 [View the M3 Project Board](https://github.com/orgs/bowz-bops/projects/4/views/1)
 
