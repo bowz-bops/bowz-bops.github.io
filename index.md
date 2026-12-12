@@ -250,6 +250,8 @@ The initial sketches remain available for comparison with the implemented M1 moc
 
 - The playlist preview already showed every song in the tester’s playlist, so **View full list of songs** was confusing. The tester suggested showing only 5–10 songs in the popup if it keeps that link.
 
+**Preview status** — Spotify playlists shared by link alone now use **View playlist details**. For playlists with saved tracks, the popup still shows the full list. Shortening that list or renaming the link is still open. [App PR #115](https://github.com/bowz-bops/bowz-bops/pull/115)
+
 ### Anonymous
 
 - The tester suggested bringing an existing Spotify playlist into Bowz Bops, then adding a short caption, to avoid entering every song by hand.
